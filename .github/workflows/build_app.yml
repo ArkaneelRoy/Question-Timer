@@ -36,7 +36,9 @@ jobs:
             ${{ runner.os }}-gradle-
 
       - name: Generate Android platform files
-        run: flutter create --platforms=android --org com.roy --project-name question_timer .
+        run: |
+          flutter create --platforms=android --org com.roy --project-name question_timer .
+          sed -i 's/android:label="question_timer"/android:label="Question Timer"/' android/app/src/main/AndroidManifest.xml
 
       - name: Install Dart dependencies
         run: flutter pub get
